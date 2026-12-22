@@ -1,0 +1,1650 @@
+/* ==========================================================================
+   APAG Student Views - Modern Minimal & Card-based UI
+   ========================================================================== */
+
+/* --- 1. Learning Path Horizontal Timeline --- */
+.timeline-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 20px 0 24px;
+  padding: 20px 28px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-line {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 48px;
+  right: 48px;
+  height: 2px;
+  background-color: var(--border);
+  z-index: 1;
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  background-color: var(--surface);
+  padding: 0 8px;
+}
+
+.timeline-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.timeline-step:hover .timeline-dot {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.timeline-step.completed .timeline-dot {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: #FFFFFF;
+}
+
+.timeline-step.active .timeline-dot {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.timeline-label {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.timeline-step.active .timeline-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* --- 2. Segmented Control / Filters --- */
+.segmented-control {
+  display: flex;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 4px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.segment-btn {
+  flex: 1;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.segment-btn:hover {
+  color: var(--text-primary);
+}
+
+.segment-btn.active {
+  background-color: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+/* --- 3. Curriculum Tree Group --- */
+.curriculum-tree-group {
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.curriculum-tree-group:hover {
+  border-color: #CBD5E1;
+}
+
+.curriculum-group-header {
+  padding: 14px 18px;
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.curriculum-group-header:hover {
+  background-color: var(--border);
+}
+
+/* --- 4. Academic Alert Cards --- */
+.alert-card-item {
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.alert-card-item:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.alert-card-item.level-high {
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+}
+
+.alert-card-item.level-medium {
+  border-color: var(--warning-border);
+  background-color: var(--warning-bg);
+}
+
+.alert-card-item.level-low {
+  border-color: var(--info-border);
+  background-color: var(--info-bg);
+}
+
+.alert-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.alert-card-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-list {
+  padding-left: 18px;
+  margin: 4px 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.alert-list li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.alert-rec-box {
+  padding: 12px 14px;
+  background-color: var(--primary-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary-border);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* --- 5. Rule Engine Flow Banner --- */
+.engine-flow-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 18px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.engine-flow-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.engine-flow-node.active {
+  background-color: var(--primary-light);
+  border-color: var(--primary-subtle);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.engine-flow-arrow {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* --- 6. Course Cards (Learning Path & Plans) --- */
+.course-embossed-card {
+  padding: 14px 18px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: all var(--transition-fast);
+}
+
+.course-embossed-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.course-code-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background-color: var(--primary-light);
+  border: 1px solid var(--primary-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. Academic Alerts & Risk Dashboard - Premium Minimalist SaaS Edition
+   Accordion & Collapsible Architecture with High-Information Hierarchy
+   ========================================================================== */
+
+/* 1. Main Page Container */
+.alerts-page-container {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 2. Page Header & Live Status Monitor */
+.alerts-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-bottom: 4px;
+}
+
+.alerts-header-left {
+  max-width: 760px;
+}
+
+.alerts-header-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin: 6px 0 6px 0;
+  line-height: 1.25;
+}
+
+.alerts-header-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.alerts-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.alerts-live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.status-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--success, #047857);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.alerts-live-status-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.alerts-live-status-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* 3. 4 Summary Metric Cards (1 Row Desktop) */
+.alerts-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.alerts-summary-card {
+  background-color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-card, 12px);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 120px;
+  user-select: none;
+  position: relative;
+  text-decoration: none;
+}
+
+.alerts-summary-card:hover {
+  transform: translateY(-2px);
+  border-color: #94A3B8;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.alerts-summary-card:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.summary-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.summary-card-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.summary-card-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-card-icon-box.icon-danger {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+.summary-card-icon-box.icon-warning {
+  background-color: #FEF3C7;
+  color: #D97706;
+}
+
+.summary-card-icon-box.icon-info {
+  background-color: #DBEAFE;
+  color: #2563EB;
+}
+
+.summary-card-icon-box.icon-success {
+  background-color: #DCFCE7;
+  color: #16A34A;
+}
+
+.summary-card-icon-box i,
+.summary-card-icon-box svg {
+  width: 16px;
+  height: 16px;
+}
+
+.summary-card-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.summary-card-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.summary-card-unit {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.summary-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+.summary-card-footer i,
+.summary-card-footer svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.mini-progress-bar-wrap {
+  width: 100%;
+  height: 5px;
+  background-color: var(--surface-subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.mini-progress-bar-fill {
+  height: 100%;
+  background-color: var(--primary-blue);
+  border-radius: 9999px;
+  transform-origin: left;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* 4. Core Accordion Architecture */
+.alerts-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alerts-accordion-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 12px);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+}
+
+.alerts-accordion-item:hover {
+  border-color: #CBD5E1;
+}
+
+.alerts-accordion-item.is-open {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.alerts-accordion-header {
+  width: 100%;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+  transition: background-color var(--transition-fast);
+}
+
+.alerts-accordion-header:hover {
+  background-color: var(--surface-hover);
+}
+
+.alerts-accordion-header:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: -2px;
+}
+
+.accordion-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.accordion-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accordion-icon-box.icon-danger {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+.accordion-icon-box.icon-warning {
+  background-color: #FEF3C7;
+  color: #D97706;
+}
+
+.accordion-icon-box.icon-info {
+  background-color: #DBEAFE;
+  color: #2563EB;
+}
+
+.accordion-icon-box.icon-success {
+  background-color: #DCFCE7;
+  color: #16A34A;
+}
+
+.accordion-icon-box.icon-ai {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.accordion-icon-box i,
+.accordion-icon-box svg {
+  width: 20px;
+  height: 20px;
+}
+
+.accordion-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.accordion-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.accordion-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.accordion-desc {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.accordion-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.accordion-toggle-hint {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.accordion-chevron-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.alerts-accordion-item.is-open .accordion-chevron-icon {
+  transform: rotate(180deg);
+  color: var(--text-primary);
+}
+
+/* CSS Grid Smooth Collapse Animation */
+.alerts-accordion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.alerts-accordion-item.is-open .alerts-accordion-collapse,
+.alerts-accordion-collapse.show {
+  grid-template-rows: 1fr;
+}
+
+.accordion-content-inner {
+  overflow: hidden;
+}
+
+.accordion-body-content {
+  padding: 0 22px 22px 22px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 20px;
+}
+
+/* 5. Group 1: Student Alert Cards */
+.student-alert-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  transition: all var(--transition-fast);
+}
+
+.student-alert-card:last-child {
+  margin-bottom: 0;
+}
+
+.student-alert-card.severity-high {
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+}
+
+.student-alert-card.severity-medium {
+  border-color: var(--warning-border);
+  background-color: var(--warning-bg);
+}
+
+.student-alert-card.severity-low {
+  border-color: var(--border);
+  background-color: var(--surface-subtle);
+}
+
+.alert-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.alert-item-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px 0;
+}
+
+.alert-item-title i,
+.alert-item-title svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.alert-collapsible-detail {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-box-xai {
+  padding: 12px 14px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.alert-box-rec {
+  padding: 12px 14px;
+  background-color: rgba(37, 99, 235, 0.04);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 6px;
+}
+
+.alert-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 14px;
+}
+
+/* 6. Group 2: Risk Factors Grid */
+.risk-factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.risk-factor-card {
+  padding: 16px 18px;
+  background-color: var(--surface-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.risk-factor-card:hover {
+  background-color: var(--surface);
+  border-color: #94A3B8;
+  box-shadow: var(--shadow-sm);
+}
+
+.risk-factor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.risk-factor-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.risk-factor-body {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.risk-factor-solution {
+  font-size: 0.75rem;
+  color: var(--primary-blue);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+/* 7. Group 3: Credit & Progress Details */
+.credits-progress-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.credits-hero-bar {
+  padding: 16px 20px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.credits-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.credits-bar-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--surface-muted);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.credits-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563EB 0%, #047857 100%);
+  border-radius: 9999px;
+  transform-origin: left;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.curriculum-blocks-table,
+.regulations-check-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border: 1px solid var(--border) !important;
+  font-size: 0.875rem !important;
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.curriculum-blocks-table thead th,
+.curriculum-blocks-table tr:first-child th,
+.regulations-check-table thead th,
+.regulations-check-table tr:first-child th {
+  padding: 10px 14px !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  color: var(--text-secondary) !important;
+  background-color: var(--surface-subtle) !important;
+  border: 1px solid var(--border) !important;
+  text-align: center !important;
+}
+
+.curriculum-blocks-table td,
+.regulations-check-table td {
+  padding: 10px 14px !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.8125rem !important;
+  background-color: var(--surface);
+}
+
+.policy-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.policy-doc-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.policy-doc-chip:hover {
+  border-color: var(--primary);
+  background-color: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.policy-doc-chip-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.policy-doc-chip-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.policy-doc-chip-icon i,
+.policy-doc-chip-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 9. Group 5: Explainable AI Breakdown */
+.xai-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.xai-factor-box {
+  padding: 14px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.xai-factor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.xai-factor-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.xai-factor-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.xai-synthesis-box {
+  padding: 14px 18px;
+  background-color: rgba(124, 58, 237, 0.04);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* 10. Direct Advisor Horizontal Card */
+.advisor-banner-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 12px);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.advisor-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.advisor-banner-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.advisor-banner-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.advisor-banner-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.advisor-hours-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* 11. AI Recommendation Banner */
+.ai-recommendation-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, rgba(124, 58, 237, 0.04) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: var(--radius-card, 12px);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ai-recommendation-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.ai-recommendation-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #DBEAFE;
+  color: #2563EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-recommendation-icon i,
+.ai-recommendation-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ai-recommendation-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.ai-recommendation-text {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.ai-recommendation-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 12. Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .alerts-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .xai-breakdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .advisor-banner-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .advisor-banner-left {
+    width: 100%;
+  }
+
+  .advisor-hours-chip {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .alerts-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alerts-header-right {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .alerts-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .accordion-header-left {
+    gap: 12px;
+  }
+
+  .accordion-toggle-hint {
+    display: none;
+  }
+
+  .xai-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-docs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-recommendation-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ai-recommendation-actions {
+    width: 100%;
+  }
+
+  .ai-recommendation-actions .btn {
+    flex: 1;
+  }
+
+  .alert-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .alert-actions-row .d-flex {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ==========================================================================
+   8. Academic Progress - Non-Credit Graduation Requirements & Scroll Layout
+   ========================================================================== */
+.non-credit-certs-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.non-credit-certs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 114px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.non-credit-certs-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.non-credit-certs-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.non-credit-certs-list::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+.non-credit-certs-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+.non-credit-cert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.non-credit-cert-item:hover {
+  border-color: #94A3B8;
+  background-color: var(--surface-hover);
+}
+
+.non-credit-cert-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.non-credit-cert-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.non-credit-cert-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   9. Graduation Assessment & Simulator - In-Page Vertical Tabs Layout
+   ========================================================================== */
+/* ==========================================================================
+   8. In-Page Horizontal Tabs & Progress Workspace (Full-Width Responsive Layout)
+   ========================================================================== */
+.progress-workspace {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.progress-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.progress-tabs-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.progress-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none;
+}
+
+.progress-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.progress-tab-btn.active {
+  color: var(--primary, #2563EB);
+  font-weight: 600;
+  border-bottom-color: var(--primary, #2563EB);
+}
+
+.progress-tab-btn svg {
+  color: inherit;
+}
+
+.progress-content-panel {
+  width: 100%;
+}
+
+/* ==========================================================================
+   9. Full-Width Digital Student Pass / Profile Card (Soft UI & Responsive)
+   ========================================================================== */
+.digital-student-pass-card {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--border-subtle, #E2E8F0);
+  border-radius: var(--radius-card, 16px);
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.digital-student-pass-card .card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-subtle, #E2E8F0);
+  background: var(--surface, #FFFFFF);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.digital-student-pass-grid {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 14px 32px;
+  padding: 32px 28px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .digital-student-pass-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .digital-student-pass-card .card-top-bar {
+    padding: 12px 14px;
+  }
+  .digital-student-pass-grid {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+  .student-identity-col {
+    padding: 16px 12px;
+  }
+}
+
+/* APAG Logo Card (Row 1, Col 1) - Căn giữa cả ngang và dọc */
+.student-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  background: var(--surface-nested, #F8FAFC);
+  border: 1px solid var(--border-nested, #E2E8F0);
+  border-radius: 14px;
+  height: 100%;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.student-logo-card:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.student-pass-apag-logo {
+  max-height: 52px;
+  max-width: 200px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  transition: transform 0.2s ease;
+}
+
+.student-logo-card:hover .student-pass-apag-logo {
+  transform: scale(1.03);
+}
+
+/* Student Identity Card (Row 2, Col 1) - Lùi xuống ngang hàng với 4 card ngang dưới */
+.student-identity-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 20px;
+  background: var(--surface-nested, #F8FAFC);
+  border: 1px solid var(--border-nested, #E2E8F0);
+  border-radius: 14px;
+  height: 100%;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.student-identity-col:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 960px) {
+  .student-logo-card {
+    order: 1;
+    min-height: 80px;
+    padding: 16px;
+  }
+
+  .student-identity-col {
+    order: 2;
+  }
+
+  .profile-meta-top-grid {
+    order: 3;
+  }
+
+  .profile-meta-bottom-grid {
+    order: 4;
+  }
+}
+
+.student-avatar-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.student-avatar-img {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3.5px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.student-avatar-status {
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  bottom: 5px;
+  right: 6px;
+  background: var(--success, #047857);
+  border: 2.5px solid #FFFFFF;
+  border-radius: 50%;
+}
+
+.student-primary-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary, #17243A);
+  line-height: 1.3;
+  margin-bottom: 6px;
+  letter-spacing: -0.015em;
+}
+
+.student-id-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-light, #EFF6FF);
+  border: 1px solid var(--primary-subtle, #DBEAFE);
+  color: var(--primary, #2563EB);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.student-id-copy-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary, #2563EB);
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.student-id-copy-btn:hover {
+  background: rgba(37, 99, 235, 0.1);
+  transform: scale(1.08);
+}
+
+.student-identity-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.student-security-seal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary, #64748B);
+  padding: 8px 14px;
+  background: #FFFFFF;
+  border: 1px dashed var(--border-subtle, #CBD5E1);
+  border-radius: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Right column metadata grids */
+.profile-meta-grid,
+.profile-meta-top-grid,
+.profile-meta-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+@media (max-width: 640px) {
+  .profile-meta-grid,
+  .profile-meta-top-grid,
+  .profile-meta-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.profile-field-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 16px;
+  background: var(--surface-nested, #F8FAFC);
+  border: 1px solid var(--border-nested, #E2E8F0);
+  border-radius: 10px;
+  transition: all 0.15s ease;
+}
+
+.profile-field-item:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.profile-field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary, #64748B);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.profile-field-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary, #17243A);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.profile-field-value.highlight-primary {
+  color: var(--primary, #2563EB);
+}
+
+/* Conditions Check Tab Grid (Thẻ chuẩn điều kiện dài 2, Thẻ tỷ lệ dài 1) */
+.conditions-check-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .conditions-check-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Optimal Reading Measure for Notifications */
+.notif-description {
+  max-width: 48ch !important;
+  line-height: 1.55;
+  text-align: left;
+}
+
